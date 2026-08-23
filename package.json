@@ -1,10 +1,55 @@
 {
   "name": "rayssatsr-github-io",
+  "version": "1.0.0",
+  "description": "Portfolio site and desktop app for rayssatsr.github.io",
   "private": true,
   "type": "module",
+  "main": "electron/main.js",
   "scripts": {
     "build": "node scripts/build_static_site.js",
-    "test": "node test/portfolio_web/controllers/page_controller_test.js"
+    "start": "npm run build && electron .",
+    "test": "node test/portfolio_web/controllers/page_controller_test.js && node test/electron/security_test.js",
+    "security:audit": "npm audit --audit-level=high --omit=dev",
+    "dist": "npm run build && electron-builder"
+  },
+  "build": {
+    "appId": "io.github.rayssatsr.portfolio",
+    "productName": "Rayssatsr Portfolio",
+    "artifactName": "Rayssatsr-Portfolio-${version}-${os}-${arch}.${ext}",
+    "files": [
+      "_site/**",
+      "electron/**",
+      "package.json"
+    ],
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
   },
   "comment": "package.json ocupa o papel de mix.exs nesta estrutura Phoenix --no-ecto em JS"
 }
