@@ -1,0 +1,3 @@
+priv/static/index.html -text
+assets/css/style.css -text
+assets/js/script.js -text

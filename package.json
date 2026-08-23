@@ -1,0 +1,10 @@
+{
+  "name": "rayssatsr-github-io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build_static_site.js",
+    "test": "node test/portfolio_web/controllers/page_controller_test.js"
+  },
+  "comment": "package.json ocupa o papel de mix.exs nesta estrutura Phoenix --no-ecto em JS"
+}
